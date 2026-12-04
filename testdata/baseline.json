@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "name": "baseline-10",
+  "seed": 20261128,
+  "config": { "max_frames": 200, "topics_per_interaction": 2, "rule": "weighted_average" },
+  "topics": [
+    { "key": "economy", "label": "Economy" },
+    { "key": "climate", "label": "Climate" },
+    { "key": "housing", "label": "Housing" }
+  ],
+  "nodes": [
+    { "node_id": 50, "name": "Market Square", "type": "third_space", "connected": [10, 20, 30, 40], "layout": { "x": 0, "y": 0 } },
+    { "node_id": 10, "name": "North Flats",   "type": "home",        "connected": [30, 50],         "layout": { "x": -2, "y": 2 } },
+    { "node_id": 20, "name": "South Houses",  "type": "home",        "connected": [40, 50],         "layout": { "x": 2, "y": -2 } },
+    { "node_id": 30, "name": "Factory",       "type": "workplace",   "connected": [10, 40, 50],     "layout": { "x": -2, "y": -2 } },
+    { "node_id": 40, "name": "Office Park",   "type": "workplace",   "connected": [20, 30, 50],     "layout": null }
+  ],
+  "people": [
+    { "person_id": 101, "name": "Ana",   "start_node": 10,
+      "characteristics": { "willingness": 0.9, "susceptibility": 0.3 },
+      "opinions": { "economy": { "value": 0.6, "confidence": 0.8 }, "climate": { "value": -0.4, "confidence": 0.5 }, "housing": { "value": 0.1, "confidence": 0.3 } } },
+    { "person_id": 102, "name": "Ben",   "start_node": 10,
+      "characteristics": { "willingness": 0.5, "susceptibility": 0.0 },
+      "opinions": { "economy": { "value": -0.7, "confidence": 0.9 }, "climate": { "value": 0.8, "confidence": 0.9 }, "housing": { "value": -0.2, "confidence": 0.6 } } },
+    { "person_id": 104, "name": "Chloé", "start_node": 20,
+      "characteristics": { "willingness": 1.0, "susceptibility": 0.9 },
+      "opinions": { "economy": { "value": 0.0, "confidence": 0.1 }, "climate": { "value": 0.2, "confidence": 0.2 }, "housing": { "value": 0.5, "confidence": 0.4 } } },
+    { "person_id": 107, "name": "Dmitri", "start_node": 20,
+      "characteristics": { "willingness": 0.3, "susceptibility": 0.6 },
+      "opinions": { "economy": { "value": 0.9, "confidence": 0.7 }, "climate": { "value": -0.9, "confidence": 0.8 }, "housing": { "value": 0.7, "confidence": 0.5 } } },
+    { "person_id": 108, "name": "Eun-ji", "start_node": 30,
+      "characteristics": { "willingness": 0.7, "susceptibility": 0.5 },
+      "opinions": { "economy": { "value": -0.2, "confidence": 0.4 }, "climate": { "value": 0.5, "confidence": 0.6 }, "housing": { "value": -0.8, "confidence": 0.7 } } },
+    { "person_id": 111, "name": "Farid", "start_node": 30,
+      "characteristics": { "willingness": 0.6, "susceptibility": 0.2 },
+      "opinions": { "economy": { "value": 0.3, "confidence": 0.6 }, "climate": { "value": 0.1, "confidence": 0.3 }, "housing": { "value": 0.0, "confidence": 0.0 } } },
+    { "person_id": 115, "name": "Grace", "start_node": 40,
+      "characteristics": { "willingness": 0.8, "susceptibility": 0.7 },
+      "opinions": { "economy": { "value": -1.0, "confidence": 1.0 }, "climate": { "value": 1.0, "confidence": 0.5 }, "housing": { "value": 0.4, "confidence": 0.2 } } },
+    { "person_id": 116, "name": "Hiro",  "start_node": 40,
+      "characteristics": { "willingness": 0.4, "susceptibility": 0.4 },
+      "opinions": { "economy": { "value": 0.5, "confidence": 0.5 }, "climate": { "value": -0.3, "confidence": 0.4 }, "housing": { "value": -0.5, "confidence": 0.9 } } },
+    { "person_id": 120, "name": "Ines",  "start_node": 50,
+      "characteristics": { "willingness": 0.95, "susceptibility": 0.8 },
+      "opinions": { "economy": { "value": 0.1, "confidence": 0.2 }, "climate": { "value": 0.0, "confidence": 0.1 }, "housing": { "value": 1.0, "confidence": 0.8 } } },
+    { "person_id": 123, "name": "Jonas", "start_node": 50,
+      "characteristics": { "willingness": 0.2, "susceptibility": 1.0 },
+      "opinions": { "economy": { "value": -0.5, "confidence": 0.3 }, "climate": { "value": -0.6, "confidence": 0.7 }, "housing": { "value": -1.0, "confidence": 0.6 } } }
+  ],
+  "relationships": [
+    { "observer": 101, "observee": 102, "familiarity": 0.9, "judgement": 0.6 },
+    { "observer": 102, "observee": 101, "familiarity": 0.9, "judgement": 0.4 },
+    { "observer": 104, "observee": 107, "familiarity": 0.7, "judgement": -0.5 },
+    { "observer": 107, "observee": 104, "familiarity": 0.7, "judgement": -0.7 },
+    { "observer": 108, "observee": 111, "familiarity": 0.5, "judgement": 0.2 },
+    { "observer": 115, "observee": 116, "familiarity": 0.4, "judgement": 0.0 },
+    { "observer": 120, "observee": 123, "familiarity": 0.2, "judgement": -1.0 },
+    { "observer": 123, "observee": 101, "familiarity": 0.1, "judgement": 0.8 }
+  ]
+}
