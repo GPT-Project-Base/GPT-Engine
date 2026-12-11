@@ -6,7 +6,7 @@ type Input struct {
 	MaxFrames     int64               `json:"max_frames"`
 	Topics        []InputTopic        `json:"topics"`
 	Nodes         []InputNode         `json:"nodes"`
-	People        []InputPerson       `json:"people"`
+	Agent         []InputAgent        `json:"agent"`
 	Relationships []InputRelationship `json:"relationships"`
 }
 
@@ -22,7 +22,7 @@ type InputNode struct {
 	Connected []int64 `json:"connected"`
 }
 
-type InputPerson struct {
+type InputAgent struct {
 	PersonID       int64                   `json:"person_id"`
 	Name           string                  `json:"name"`
 	StartNode      int64                   `json:"start_node"`
