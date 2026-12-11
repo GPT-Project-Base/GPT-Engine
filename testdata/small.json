@@ -1,21 +1,21 @@
 {
-  "schema_version": 1,
   "name": "small-3",
   "seed": 424242,
-  "config": { "max_frames": 3, "topics_per_interaction": 1, "rule": "weighted_average" },
-  "topics": [ { "key": "economy", "label": "Economy" }, { "key": "climate", "label": "Climate" } ],
+  "max_frames": 3,
+  "topics": [
+    {"key": "economy", "label": "Economy"},
+    {"key": "climate", "label": "Climate"}
+  ],
   "nodes": [
-    { "node_id": 0, "name": "Home A", "type": "home",        "connected": [2],    "layout": { "x": 0, "y": 0 } },
-    { "node_id": 1, "name": "Office", "type": "workplace",   "connected": [2],    "layout": null },
-    { "node_id": 2, "name": "Cafe",   "type": "third_space", "connected": [0, 1], "layout": null }
+    {"node_id": 0, "name": "Home A", "type": "home", "connected": [2]},
+    {"node_id": 1, "name": "Office", "type": "workplace", "connected": [2]},
+    {"node_id": 2, "name": "Cafe", "type": "third_space", "connected": [0, 1]}
   ],
   "people": [
-    { "person_id": 0, "name": "Ana", "start_node": 2,
-      "characteristics": { "willingness": 0.7, "susceptibility": 0.2 },
-      "opinions": { "economy": { "value": 0.5, "confidence": 0.9 }, "climate": { "value": -0.2, "confidence": 0.4 } } },
-    { "person_id": 1, "name": "Ben", "start_node": 2,
-      "characteristics": { "willingness": 0.5, "susceptibility": 0.0 },
-      "opinions": { "economy": { "value": -0.3, "confidence": 0.6 }, "climate": { "value": 0.4, "confidence": 0.5 } } }
+    {"person_id": 0, "name": "Ana", "start_node": 2, "willingness": 0.7, "susceptibility": 0.2, "opinions": {"economy": {"value": 0.5, "confidence": 0.9}, "climate": {"value": -0.2, "confidence": 0.4}}},
+    {"person_id": 1, "name": "Ben", "start_node": 2, "willingness": 0.5, "susceptibility": 0.0, "opinions": {"economy": {"value": -0.3, "confidence": 0.6}, "climate": {"value": 0.4, "confidence": 0.5}}}
   ],
-  "relationships": [ { "observer": 0, "observee": 1, "familiarity": 0.3, "judgement": 0.1 } ]
+  "relationships": [
+    {"observer": 0, "observee": 1, "familiarity": 0.3, "judgement": 0.1}
+  ]
 }
