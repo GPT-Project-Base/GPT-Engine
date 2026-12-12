@@ -1,7 +1,14 @@
+// Test run commands
+// go run . --in testdata/small.json --out out/output.json
+// go run . --in testdata/baseline.json --out out/output.json
+// go run . --in testdata/bad-nodes.json --out out/output.json
+// go run . --in testdata/bad-agents.json --out out/output.json
+
 package main
 
 import (
 	"engine/internal/api"
+	"engine/internal/model"
 	"flag"
 	"fmt"
 	"io"
@@ -46,8 +53,9 @@ func run(args []string, stderr io.Writer) error {
 		return fmt.Errorf("input has %d problems", len(violations))
 	}
 
+	world := model.BuildWorld(input)
 	fmt.Fprintf(stderr, "loaded %q: %d agents, %d nodes, %d topics, %d frames\n",
-		input.Name, len(input.Agents), len(input.Nodes), len(input.Topics), input.MaxFrames)
+		world.Name, len(world.Agents), len(world.Nodes), len(world.Topics), world.MaxFrames)
 
 	return nil
 }

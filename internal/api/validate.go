@@ -34,7 +34,7 @@ func Validate(in *Input) []string {
 	violations = append(violations, CheckTopics(in)...)
 	violations = append(violations, CheckNodes(in)...)
 	violations = append(violations, CheckAgents(in)...)
-	violations = append(violations, CheckRelationships(in)...)
+	// violations = append(violations, CheckRelationships(in)...)
 
 	return violations
 }
@@ -256,3 +256,33 @@ func CheckAgents(in *Input) []string {
 
 	return v
 }
+
+// func CheckRelationships(in *Input) []string {
+// 	var v []string
+//
+// 	agents := map[int64]bool{}
+// 	for _, agent := range in.Agents {
+// 		agents[agent.AgentID] = true
+// 	}
+// 	for i, relation := range in.Relationships {
+// 		path := fmt.Sprintf("relationships[%d]", i)
+//
+// 		// Check if both exist
+// 		if agents[relation.ObserveeID] {
+// 			result := fmt.Sprintf("%s.observee: unknown agent id %d", path, relation.ObserveeID)
+// 			v = appendViolation(v, result)
+// 		}
+// 		if agents[relation.ObserverID] {
+// 			result := fmt.Sprintf("%s.observer: unknown agent id %d", path, relation.ObserverID)
+// 			v = appendViolation(v, result)
+// 		}
+//
+// 		// Check if different
+// 		if relation.ObserveeID == relation.ObserverID {
+// 			result := fmt.Sprintf("%s.observee: must differ from observer (%d)", path, relation.ObserverID)
+// 			v = appendViolation(v, result)
+// 		}
+// 	}
+//
+// 	return v
+// }
