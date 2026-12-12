@@ -37,8 +37,17 @@ func run(args []string, stderr io.Writer) error {
 		return err
 	}
 
-	fmt.Fprintf(stderr, "loaded \"%s\": %d people, %d nodes, %d topics, %d frames\n",
-		input.Name, len(input.People), len(input.Nodes), len(input.Topics), input.MaxFrames)
+	violations := api.Validate(input)
+	if len(violations) > 0 {
+		fmt.Fprintln(stderr, "Validation errors")
+		for _, v := range violations {
+			fmt.Fprintf(stderr, "\t%s\n", v)
+		}
+		return fmt.Errorf("input has %d problems", len(violations))
+	}
+
+	fmt.Fprintf(stderr, "loaded %q: %d agents, %d nodes, %d topics, %d frames\n",
+		input.Name, len(input.Agents), len(input.Nodes), len(input.Topics), input.MaxFrames)
 
 	return nil
 }

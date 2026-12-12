@@ -1,0 +1,16 @@
+{
+  "name": "bad-nodes",
+  "seed": 1,
+  "max_frames": 3,
+  "topics": [
+    {"key": "economy", "label": "Economy"}
+  ],
+  "nodes": [
+    {"node_id": 0, "name": "Home A", "type": "home", "connected": [0, 2, 2, 99]},
+    {"node_id": 1, "name": "Office", "type": "office", "connected": [2]},
+    {"node_id": 2, "name": "", "type": "third_space", "connected": [1]},
+    {"node_id": 1, "name": "Copy", "type": "home", "connected": []}
+  ],
+  "agents": [],
+  "relationships": []
+}

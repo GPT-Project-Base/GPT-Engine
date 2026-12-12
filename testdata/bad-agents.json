@@ -1,0 +1,17 @@
+{
+  "name": "bad-agents",
+  "seed": 1,
+  "max_frames": 3,
+  "topics": [
+    {"key": "economy", "label": "Economy"},
+    {"key": "climate", "label": "Climate"}
+  ],
+  "nodes": [
+    {"node_id": 0, "name": "Home A", "type": "home", "connected": []}
+  ],
+  "agents": [
+    {"agent_id": 0, "name": "Ana", "start_node": 0, "willingness": 0.7, "susceptibility": 0.2, "opinions": {"economy": {"value": 0.5, "confidence": 0.9}, "climate": {"value": -0.2, "confidence": 0.4}}},
+    {"agent_id": 0, "name": "", "start_node": 5, "willingness": 1.5, "susceptibility": -0.1, "opinions": {"economy": {"value": 2, "confidence": 0.5}, "sports": {"value": 0.1, "confidence": 0.1}}}
+  ],
+  "relationships": []
+}
