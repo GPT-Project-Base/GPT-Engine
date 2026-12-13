@@ -57,6 +57,10 @@ func run(args []string, stderr io.Writer) error {
 	fmt.Fprintf(stderr, "loaded %q: %d agents, %d nodes, %d topics, %d frames\n",
 		world.Name, len(world.Agents), len(world.Nodes), len(world.Topics), world.MaxFrames)
 
+	// TODO (step 6): make the two lists that grow during the run, frame rows and
+	// interaction rows. Start interactions as an empty list, not a nil one:
+	// nil is written as null, and the file needs [].
+
 	rng := model.NewRNG(world.Seed)
 	for frame := 1; frame <= world.MaxFrames; frame++ {
 		model.Step(world, rng)
@@ -69,5 +73,7 @@ func run(args []string, stderr io.Writer) error {
 		fmt.Fprintln(stderr)
 	}
 
+	// TODO (step 6): fill in an api.Output and write it to *out with
+	// api.WriteOutputFile. Return its error instead of nil.
 	return nil
 }
