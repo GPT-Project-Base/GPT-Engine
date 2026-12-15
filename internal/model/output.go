@@ -27,42 +27,38 @@ func FrameRows(w *World, frame int, interactions []Interaction) []api.FrameRow {
 // InteractionRows returns one row per interaction this frame, with both
 // agents' views of each other and their opinions on every topic as they are now
 func InteractionRows(w *World, frame int, interactions []Interaction) []api.InteractionRow {
-	// TODO (step 7):
-	// 1. For each interaction, build an api.InteractionRow:
-	//    Interaction_id, Frame, Agent_1 and Agent_2 (the original ids,
-	//    w.Agents[in.A].ID, not the positions), and Topics (a one-item list
-	//    holding the topic's key from w.Topics).
-	var apiInterations []api.InteractionRow
+	var apiInteractions []api.InteractionRow
 	for _, inter := range interactions {
-		apiInterations = append(apiInterations, api.InteractionRow{
+		apiInteractions = append(apiInteractions, api.InteractionRow{
 			Interaction_id: inter.ID,
 			Frame:          int64(frame),
 			Agent_1:        w.Agents[inter.A].ID,
 			Agent_2:        w.Agents[inter.B].ID,
 			Topics:         []string{w.Topics[inter.Topic]},
-			A1_sees_A2: api.OutputView{
-				Familiarity: w.Views[inter.A][inter.B].Familiarity,
-				Judgement:   w.Views[inter.A][inter.B].Judgement,
-			},
-			A2_sees_A1: api.OutputView{
-				Familiarity: w.Views[inter.B][inter.A].Familiarity,
-				Judgement:   w.Views[inter.B][inter.A].Judgement,
-			},
+			A1_sees_A2:     viewOut(w.Views[inter.A][inter.B]),
+			A2_sees_A1:     viewOut(w.Views[inter.B][inter.A]),
+			A1_opinions:    opinionsOut(w, inter.A),
+			A2_opinions:    opinionsOut(w, inter.B),
 		})
 	}
-	// 2. A1_sees_A2 is w.Views[A][B], A2_sees_A1 is w.Views[B][A]; use viewOut.
-	// 3. A1_opinions and A2_opinions: use opinionsOut.
-	return nil
+	return apiInteractions
 }
 
-// viewOut converts a View to its output shape.
 func viewOut(v View) api.OutputView {
-	// TODO (step 7): copy the two fields.
-	return api.OutputView{}
+	return api.OutputView{
+		Familiarity: v.Familiarity,
+		Judgement:   v.Judgement,
+	}
 }
 
 // opinionsOut returns agent a's opinions on every topic, keyed by topic key.
 func opinionsOut(w *World, a int) map[string]api.OutputOpinion {
-	// TODO (step 7): one entry per topic. Opinions[i] goes with w.Topics[i].
-	return nil
+	ops := map[string]api.OutputOpinion{}
+	for i, o := range w.Topics {
+		ops[o] = api.OutputOpinion{
+			Value:      w.Agents[a].Opinions[i].Value,
+			Confidence: w.Agents[a].Opinions[i].Confidence,
+		}
+	}
+	return ops
 }

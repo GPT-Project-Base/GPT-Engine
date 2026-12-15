@@ -64,19 +64,16 @@ func run(args []string, stderr io.Writer) error {
 	nextID := int64(1)
 	for frame := 1; frame <= world.MaxFrames; frame++ {
 		done := model.Step(world, rng, nextID)
-		// TODO (step 7):
-		// 1. Move nextID past the ids this frame used.
-		// 2. Append this frame's model.InteractionRows to interactions.
+		nextID += int64(len(done))
+		interactions = append(interactions, model.InteractionRows(world, frame, done)...)
 		frames = append(frames, model.FrameRows(world, frame, done)...)
 	}
-	// 3. TODO (step 7): Latest_interaction below should be the last id handed
-	//    out (nextID - 1), not a count.
 
 	output := api.Output{
 		Seed:               world.Seed,
 		Status:             "completed",
 		Latest_frame:       int64(world.MaxFrames),
-		Latest_interaction: int64(len(interactions)),
+		Latest_interaction: nextID - 1,
 		Error:              nil,
 		Frames:             frames,
 		Interactions:       interactions,

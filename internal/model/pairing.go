@@ -36,7 +36,7 @@ func pairAgents(w *World, rng *rand.Rand) [][2]int {
 		rng.Shuffle(len(group), func(i, j int) {
 			group[i], group[j] = group[j], group[i]
 		})
-		for len(group) > 2 {
+		for len(group) >= 2 {
 			chooser := group[0]
 			group = group[1:]
 			partnerPos := pickPartner(w, rng, chooser, group)
