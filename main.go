@@ -57,23 +57,33 @@ func run(args []string, stderr io.Writer) error {
 	fmt.Fprintf(stderr, "loaded %q: %d agents, %d nodes, %d topics, %d frames\n",
 		world.Name, len(world.Agents), len(world.Nodes), len(world.Topics), world.MaxFrames)
 
-	// TODO (step 6): make the two lists that grow during the run, frame rows and
-	// interaction rows. Start interactions as an empty list, not a nil one:
-	// nil is written as null, and the file needs [].
+	frames := []api.FrameRow{}
+	interactions := []api.InteractionRow{}
 
 	rng := model.NewRNG(world.Seed)
+	nextID := int64(1)
 	for frame := 1; frame <= world.MaxFrames; frame++ {
-		model.Step(world, rng)
-		// TODO (step 6): add this frame's rows (model.FrameRows) to the list.
-		// Then delete the printing below, which was only for step 5.
-		fmt.Fprintf(stderr, "frame %d:", frame)
-		for _, agent := range world.Agents {
-			fmt.Fprintf(stderr, " %d@%d", agent.ID, world.Nodes[agent.Node].ID)
-		}
-		fmt.Fprintln(stderr)
+		done := model.Step(world, rng, nextID)
+		// TODO (step 7):
+		// 1. Move nextID past the ids this frame used.
+		// 2. Append this frame's model.InteractionRows to interactions.
+		frames = append(frames, model.FrameRows(world, frame, done)...)
+	}
+	// 3. TODO (step 7): Latest_interaction below should be the last id handed
+	//    out (nextID - 1), not a count.
+
+	output := api.Output{
+		Seed:               world.Seed,
+		Status:             "completed",
+		Latest_frame:       int64(world.MaxFrames),
+		Latest_interaction: int64(len(interactions)),
+		Error:              nil,
+		Frames:             frames,
+		Interactions:       interactions,
+	}
+	if err := api.WriteOutputFile(*out, &output); err != nil {
+		return fmt.Errorf("failed to write to output: %s", err)
 	}
 
-	// TODO (step 6): fill in an api.Output and write it to *out with
-	// api.WriteOutputFile. Return its error instead of nil.
 	return nil
 }

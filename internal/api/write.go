@@ -1,14 +1,24 @@
 package api
 
-import "errors"
+import (
+	"encoding/json"
+	"fmt"
+	"os"
+	"path/filepath"
+)
 
-// WriteOutputFile writes the output to path as indented JSON.
 func WriteOutputFile(path string, output *Output) error {
-	// TODO:
-	// 1. Turn output into bytes with json.MarshalIndent.
-	// 2. Create the folder the file goes in. os.WriteFile won't do it, and
-	//    out/ doesn't exist on a fresh clone. See os.MkdirAll, filepath.Dir.
-	// 3. Write the bytes with os.WriteFile.
-	// Each of these can fail: return the error, saying what you were doing.
-	return errors.New("WriteOutputFile isn't written yet")
+	data, err := json.MarshalIndent(output, "", "    ")
+	if err != nil {
+		return fmt.Errorf("converting to json: %w", err)
+	}
+
+	if err := os.MkdirAll(filepath.Dir(path), 0755); err != nil {
+		return fmt.Errorf("creating output directory: %w", err)
+	}
+
+	if err := os.WriteFile(path, data, 0644); err != nil {
+		return fmt.Errorf("writing output file: %w", err)
+	}
+	return nil
 }

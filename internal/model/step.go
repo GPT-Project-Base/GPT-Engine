@@ -4,7 +4,8 @@ import "math/rand/v2"
 
 // The numbers behind the rules. Changing one changes every result.
 const (
-	moveChance = 0.5
+	moveChance     = 0.5
+	basePairWeight = 0.1 // so strangers can still be picked as partners
 )
 
 // For reproducability for random numbers
@@ -12,16 +13,32 @@ func NewRNG(seed int64) *rand.Rand {
 	return rand.New(rand.NewPCG(uint64(seed), 0))
 }
 
-// Step advances the world by one frame.
-func Step(w *World, rng *rand.Rand) {
-	moveAgents(w, rng)
+// Step advances the world by one frame. nextID is the id the frame's first
+// interaction gets. It returns the frame's interactions, in pairing order.
+func Step(w *World, rng *rand.Rand, nextID int64) []Interaction {
+	pairs := pairAgents(w, rng)
+	interactions := decideInteractions(w, rng, pairs, nextID)
+
+	// Don't move if in interaction
+	busy := make([]bool, len(w.Agents))
+	for _, inter := range interactions {
+		busy[inter.A] = true
+		busy[inter.B] = true
+	}
+	moveAgents(w, rng, busy)
+
+	return interactions
 }
 
-func moveAgents(w *World, rng *rand.Rand) {
+func moveAgents(w *World, rng *rand.Rand, busy []bool) {
 	movements := make([]int, len(w.Agents))
 
 	// Decide where to move
 	for i := range w.Agents {
+		if busy[i] {
+			movements[i] = w.Agents[i].Node
+			continue
+		}
 		movements[i] = chooseMove(w, rng, i)
 	}
 
