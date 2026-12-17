@@ -1,0 +1,46 @@
+{
+    "seed": 424242,
+    "status": "completed",
+    "latest_frame": 3,
+    "latest_interaction": 0,
+    "error": null,
+    "frames": [
+        {
+            "frame": 1,
+            "agent_id": 0,
+            "node": 0,
+            "interaction_id": null
+        },
+        {
+            "frame": 1,
+            "agent_id": 1,
+            "node": 1,
+            "interaction_id": null
+        },
+        {
+            "frame": 2,
+            "agent_id": 0,
+            "node": 0,
+            "interaction_id": null
+        },
+        {
+            "frame": 2,
+            "agent_id": 1,
+            "node": 1,
+            "interaction_id": null
+        },
+        {
+            "frame": 3,
+            "agent_id": 0,
+            "node": 2,
+            "interaction_id": null
+        },
+        {
+            "frame": 3,
+            "agent_id": 1,
+            "node": 2,
+            "interaction_id": null
+        }
+    ],
+    "interactions": []
+}
