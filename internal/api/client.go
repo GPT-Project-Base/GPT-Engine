@@ -47,7 +47,7 @@ func PostOutput(baseURL string, out *Output) error {
 	if err := sendJSON(http.MethodPost, baseURL+"/project/state", out); err != nil {
 		return fmt.Errorf("sending states: %w", err)
 	}
-	if err := sendJSON(http.MethodPatch, baseURL+"/event", doneEvent); err != nil {
+	if err := sendJSON(http.MethodPost, baseURL+"/event", doneEvent); err != nil {
 		return fmt.Errorf("sending DONE event: %w", err)
 	}
 	return nil

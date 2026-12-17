@@ -7,7 +7,7 @@
 
 // For testing against criteria
 // go test ./internal/model -run Criterion -v
-// go run . --in testdata/baseline.json --api http://localhost:8080 --out out/api/output.json --metrics out/metrics.csv
+// go run . --api http://localhost:8080 --out out/api/output.json --metrics out/metrics.csv
 
 package main
 
