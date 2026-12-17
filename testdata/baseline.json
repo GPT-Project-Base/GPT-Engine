@@ -71,13 +71,13 @@
     {"id": 123, "name": "Jonas", "susceptibility": 1.0, "willingness": 0.2}
   ],
   "relation_states": [
-    {"observer": 101, "observee": 102, "familiarity": 0.9, "judgement": 0.6},
-    {"observer": 102, "observee": 101, "familiarity": 0.9, "judgement": 0.4},
-    {"observer": 104, "observee": 107, "familiarity": 0.7, "judgement": -0.5},
-    {"observer": 107, "observee": 104, "familiarity": 0.7, "judgement": -0.7},
-    {"observer": 108, "observee": 111, "familiarity": 0.5, "judgement": 0.2},
-    {"observer": 115, "observee": 116, "familiarity": 0.4, "judgement": 0.0},
-    {"observer": 120, "observee": 123, "familiarity": 0.2, "judgement": -1.0},
-    {"observer": 123, "observee": 101, "familiarity": 0.1, "judgement": 0.8}
+    {"observer_id": 101, "observee_id": 102, "familiarity": 0.9, "judgement": 0.6},
+    {"observer_id": 102, "observee_id": 101, "familiarity": 0.9, "judgement": 0.4},
+    {"observer_id": 104, "observee_id": 107, "familiarity": 0.7, "judgement": -0.5},
+    {"observer_id": 107, "observee_id": 104, "familiarity": 0.7, "judgement": -0.7},
+    {"observer_id": 108, "observee_id": 111, "familiarity": 0.5, "judgement": 0.2},
+    {"observer_id": 115, "observee_id": 116, "familiarity": 0.4, "judgement": 0.0},
+    {"observer_id": 120, "observee_id": 123, "familiarity": 0.2, "judgement": -1.0},
+    {"observer_id": 123, "observee_id": 101, "familiarity": 0.1, "judgement": 0.8}
   ]
 }

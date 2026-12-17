@@ -1,0 +1,36 @@
+{
+  "name": "open-minded",
+  "seed": 1,
+  "max_frames": 300,
+  "opinions": [
+    {"id": 1, "topic": "Topic1"}
+  ],
+  "opinion_states": [
+    {"agent_id": 1, "opinion_id": 1, "value": -0.9, "confidence": 0.1},
+    {"agent_id": 2, "opinion_id": 1, "value": -0.5, "confidence": 0.1},
+    {"agent_id": 3, "opinion_id": 1, "value": -0.1, "confidence": 0.1},
+    {"agent_id": 4, "opinion_id": 1, "value": 0.2, "confidence": 0.1},
+    {"agent_id": 5, "opinion_id": 1, "value": 0.6, "confidence": 0.1},
+    {"agent_id": 6, "opinion_id": 1, "value": 0.9, "confidence": 0.1}
+  ],
+  "locations": [
+    {"id": 1, "links": []}
+  ],
+  "location_states": [
+    {"agent_id": 1, "location_id": 1},
+    {"agent_id": 2, "location_id": 1},
+    {"agent_id": 3, "location_id": 1},
+    {"agent_id": 4, "location_id": 1},
+    {"agent_id": 5, "location_id": 1},
+    {"agent_id": 6, "location_id": 1}
+  ],
+  "agents": [
+    {"id": 1, "name": "Open0", "susceptibility": 0.8, "willingness": 1.0},
+    {"id": 2, "name": "Open1", "susceptibility": 0.8, "willingness": 1.0},
+    {"id": 3, "name": "Open2", "susceptibility": 0.8, "willingness": 1.0},
+    {"id": 4, "name": "Open3", "susceptibility": 0.8, "willingness": 1.0},
+    {"id": 5, "name": "Open4", "susceptibility": 0.8, "willingness": 1.0},
+    {"id": 6, "name": "Open5", "susceptibility": 0.8, "willingness": 1.0}
+  ],
+  "relation_states": []
+}

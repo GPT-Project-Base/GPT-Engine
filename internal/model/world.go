@@ -148,7 +148,7 @@ func buildRelations(in *api.Input, agentIndex map[uint]int) [][]Relation {
 	}
 
 	for _, r := range in.Relations {
-		relations[agentIndex[r.Observer]][agentIndex[r.Observee]] = Relation{
+		relations[agentIndex[r.ObserverID]][agentIndex[r.ObserveeID]] = Relation{
 			Familiarity: r.Familiarity,
 			Judgement:   r.Judgement,
 		}

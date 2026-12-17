@@ -119,43 +119,43 @@
     ],
     "relation_states": [
         {
-            "observer": 0,
-            "observee": 1,
+            "observer_id": 0,
+            "observee_id": 1,
             "frame": 1,
             "familiarity": 0.3,
             "judgement": 0.1
         },
         {
-            "observer": 1,
-            "observee": 0,
+            "observer_id": 1,
+            "observee_id": 0,
             "frame": 1,
             "familiarity": 0,
             "judgement": 0
         },
         {
-            "observer": 0,
-            "observee": 1,
+            "observer_id": 0,
+            "observee_id": 1,
             "frame": 2,
             "familiarity": 0.3,
             "judgement": 0.1
         },
         {
-            "observer": 1,
-            "observee": 0,
+            "observer_id": 1,
+            "observee_id": 0,
             "frame": 2,
             "familiarity": 0,
             "judgement": 0
         },
         {
-            "observer": 0,
-            "observee": 1,
+            "observer_id": 0,
+            "observee_id": 1,
             "frame": 3,
             "familiarity": 0.3,
             "judgement": 0.1
         },
         {
-            "observer": 1,
-            "observee": 0,
+            "observer_id": 1,
+            "observee_id": 0,
             "frame": 3,
             "familiarity": 0,
             "judgement": 0

@@ -21,9 +21,9 @@
     {"id": 1, "name": "Ben", "susceptibility": 0.0, "willingness": 0.5}
   ],
   "relation_states": [
-    {"observer": 0, "observee": 9, "familiarity": 0.3, "judgement": 0.1},
-    {"observer": 0, "observee": 0, "familiarity": 0.3, "judgement": 0.1},
-    {"observer": 0, "observee": 1, "familiarity": 1.5, "judgement": 0.1},
-    {"observer": 0, "observee": 1, "familiarity": 0.3, "judgement": 0.1}
+    {"observer_id": 0, "observee_id": 9, "familiarity": 0.3, "judgement": 0.1},
+    {"observer_id": 0, "observee_id": 0, "familiarity": 0.3, "judgement": 0.1},
+    {"observer_id": 0, "observee_id": 1, "familiarity": 1.5, "judgement": 0.1},
+    {"observer_id": 0, "observee_id": 1, "familiarity": 0.3, "judgement": 0.1}
   ]
 }

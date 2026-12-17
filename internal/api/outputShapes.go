@@ -22,8 +22,8 @@ type OpinionState struct {
 }
 
 type RelationState struct {
-	Observer    uint    `json:"observer"`
-	Observee    uint    `json:"observee"`
+	ObserverID  uint    `json:"observer_id"`
+	ObserveeID  uint    `json:"observee_id"`
 	Frame       int     `json:"frame"`
 	Familiarity float64 `json:"familiarity"`
 	Judgement   float64 `json:"judgement"`

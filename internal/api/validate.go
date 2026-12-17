@@ -283,18 +283,18 @@ func CheckRelations(in *Input) []string {
 	seen := map[pair]bool{}
 	for i, r := range in.Relations {
 		path := fmt.Sprintf("relations[%d]", i)
-		if !agents[r.Observer] {
-			v = appendViolation(v, fmt.Sprintf("%s.observer: unknown agent %d", path, r.Observer))
+		if !agents[r.ObserverID] {
+			v = appendViolation(v, fmt.Sprintf("%s.observer_id: unknown agent %d", path, r.ObserverID))
 		}
-		if !agents[r.Observee] {
-			v = appendViolation(v, fmt.Sprintf("%s.observee: unknown agent %d", path, r.Observee))
+		if !agents[r.ObserveeID] {
+			v = appendViolation(v, fmt.Sprintf("%s.observee_id: unknown agent %d", path, r.ObserveeID))
 		}
-		if r.Observer == r.Observee {
-			v = appendViolation(v, fmt.Sprintf("%s.observee: must differ from observer (%d)", path, r.Observer))
+		if r.ObserverID == r.ObserveeID {
+			v = appendViolation(v, fmt.Sprintf("%s.observee_id: must differ from observer_id (%d)", path, r.ObserverID))
 		}
-		p := pair{r.Observer, r.Observee}
+		p := pair{r.ObserverID, r.ObserveeID}
 		if seen[p] {
-			v = appendViolation(v, fmt.Sprintf("%s: duplicate relation %d->%d", path, r.Observer, r.Observee))
+			v = appendViolation(v, fmt.Sprintf("%s: duplicate relation %d->%d", path, r.ObserverID, r.ObserveeID))
 		}
 		seen[p] = true
 		v = appendViolation(v, unitRange(path+".familiarity", r.Familiarity, 0, 1))

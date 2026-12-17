@@ -46,8 +46,8 @@ func RelationStates(w *World, frame int) []api.RelationState {
 				continue
 			}
 			rows = append(rows, api.RelationState{
-				Observer:    w.Agents[i].ID,
-				Observee:    w.Agents[j].ID,
+				ObserverID:  w.Agents[i].ID,
+				ObserveeID:  w.Agents[j].ID,
 				Frame:       frame,
 				Familiarity: w.Relations[i][j].Familiarity,
 				Judgement:   w.Relations[i][j].Judgement,
