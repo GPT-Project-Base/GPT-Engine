@@ -1,8 +1,9 @@
 // Test run commands
 // go run . --in testdata/small.json --out out/output.json
 // go run . --in testdata/baseline.json --out out/output.json
-// go run . --in testdata/bad-nodes.json --out out/output.json
+// go run . --in testdata/bad-locations.json --out out/output.json
 // go run . --in testdata/bad-agents.json --out out/output.json
+// go run . --in testdata/bad-relations.json --out out/output.json
 
 package main
 
@@ -57,26 +58,21 @@ func run(args []string, stderr io.Writer) error {
 	fmt.Fprintf(stderr, "loaded %q: %d agents, %d locations, %d opinions, %d frames\n",
 		world.Name, len(world.Agents), len(world.Locations), len(world.Opinions), world.MaxFrames)
 
-	frames := []api.FrameRow{}
-	interactions := []api.InteractionRow{}
+	// Start from empty lists, not nil, so the JSON has [] rather than null.
+	output := api.Output{
+		LocationStates: []api.LocationState{},
+		OpinionStates:  []api.OpinionState{},
+		RelationStates: []api.RelationState{},
+	}
 
 	rng := model.NewRNG(world.Seed)
-	nextID := int64(1)
+	nextID := int64(1) // interactions are still numbered, but stay inside the engine
 	for frame := 1; frame <= world.MaxFrames; frame++ {
 		done := model.Step(world, rng, nextID)
 		nextID += int64(len(done))
-		interactions = append(interactions, model.InteractionRows(world, frame, done)...)
-		frames = append(frames, model.FrameRows(world, frame, done)...)
-	}
-
-	output := api.Output{
-		Seed:               world.Seed,
-		Status:             "completed",
-		Latest_frame:       int64(world.MaxFrames),
-		Latest_interaction: nextID - 1,
-		Error:              nil,
-		Frames:             frames,
-		Interactions:       interactions,
+		output.LocationStates = append(output.LocationStates, model.LocationStates(world, frame)...)
+		output.OpinionStates = append(output.OpinionStates, model.OpinionStates(world, frame)...)
+		output.RelationStates = append(output.RelationStates, model.RelationStates(world, frame)...)
 	}
 	if err := api.WriteOutputFile(*out, &output); err != nil {
 		return fmt.Errorf("failed to write to output: %s", err)

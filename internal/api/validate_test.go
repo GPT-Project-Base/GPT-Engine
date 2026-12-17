@@ -10,8 +10,9 @@ func TestValidate(t *testing.T) {
 	}{
 		{"../../testdata/small.json", 0},
 		{"../../testdata/baseline.json", 0},
-		{"../../testdata/bad-nodes.json", 8},
+		{"../../testdata/bad-locations.json", 8},
 		{"../../testdata/bad-agents.json", 8},
+		{"../../testdata/bad-relations.json", 6},
 	}
 
 	for _, tc := range tests {

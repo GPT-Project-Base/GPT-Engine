@@ -2,63 +2,57 @@ package model
 
 import "engine/internal/api"
 
-// FrameRows returns one row per agent: where everyone is right now, at the
-// end of the given frame. Agents in one of this frame's interactions get its id.
-func FrameRows(w *World, frame int, interactions []Interaction) []api.FrameRow {
-	agentInterIDs := make([]*int64, len(w.Agents))
-	for _, inter := range interactions {
-		id := inter.ID
-		agentInterIDs[inter.A] = &id
-		agentInterIDs[inter.B] = &id
-	}
+// The three functions below each return one frame's rows, built from the
+// world as it is at the end of that frame. Loop in position order (agents,
+// then opinions or observees) so the output is always in the same order.
+// Rows use ids (Agent.ID, Location.ID, Opinion.ID), never positions.
 
-	var rows []api.FrameRow
-	for i, a := range w.Agents {
-		rows = append(rows, api.FrameRow{
-			Frame:          int64(frame),
-			Agent_id:       a.ID,
-			Node:           w.Locations[a.Location].ID,
-			Interaction_id: agentInterIDs[i],
+// LocationStates returns one row per agent: where they are now.
+func LocationStates(w *World, frame int) []api.LocationState {
+	var rows []api.LocationState
+	for _, a := range w.Agents {
+		rows = append(rows, api.LocationState{
+			AgentID:    a.ID,
+			LocationID: w.Locations[a.Location].ID,
+			Frame:      frame,
 		})
 	}
 	return rows
 }
 
-// InteractionRows returns one row per interaction this frame, with both
-// agents' relations to each other and their opinions on every topic as they are now
-func InteractionRows(w *World, frame int, interactions []Interaction) []api.InteractionRow {
-	var apiInteractions []api.InteractionRow
-	for _, inter := range interactions {
-		apiInteractions = append(apiInteractions, api.InteractionRow{
-			Interaction_id: inter.ID,
-			Frame:          int64(frame),
-			Agent_1:        w.Agents[inter.A].ID,
-			Agent_2:        w.Agents[inter.B].ID,
-			Topics:         []string{w.Opinions[inter.Opinion]},
-			A1_sees_A2:     relationOut(w.Relations[inter.A][inter.B]),
-			A2_sees_A1:     relationOut(w.Relations[inter.B][inter.A]),
-			A1_opinions:    opinionsOut(w, inter.A),
-			A2_opinions:    opinionsOut(w, inter.B),
-		})
-	}
-	return apiInteractions
-}
-
-func relationOut(v Relation) api.OutputView {
-	return api.OutputView{
-		Familiarity: v.Familiarity,
-		Judgement:   v.Judgement,
-	}
-}
-
-// opinionsOut returns agent a's opinions on every topic, keyed by topic key.
-func opinionsOut(w *World, a int) map[string]api.OutputOpinion {
-	ops := map[string]api.OutputOpinion{}
-	for i, o := range w.Opinions {
-		ops[o] = api.OutputOpinion{
-			Value:      w.Agents[a].Opinions[i].Value,
-			Confidence: w.Agents[a].Opinions[i].Confidence,
+// OpinionStates returns one row per agent per opinion: their value and
+// confidence on it now.
+func OpinionStates(w *World, frame int) []api.OpinionState {
+	var rows []api.OpinionState
+	for _, a := range w.Agents {
+		for i, o := range a.Opinions {
+			rows = append(rows, api.OpinionState{
+				AgentID:    a.ID,
+				OpinionID:  w.Opinions[i].ID,
+				Value:      o.Value,
+				Confidence: o.Confidence,
+				Frame:      frame,
+			})
 		}
 	}
-	return ops
+	return rows
+}
+
+func RelationStates(w *World, frame int) []api.RelationState {
+	var rows []api.RelationState
+	for i := range w.Agents {
+		for j := range w.Agents {
+			if i == j {
+				continue
+			}
+			rows = append(rows, api.RelationState{
+				Observer:    w.Agents[i].ID,
+				Observee:    w.Agents[j].ID,
+				Frame:       frame,
+				Familiarity: w.Relations[i][j].Familiarity,
+				Judgement:   w.Relations[i][j].Judgement,
+			})
+		}
+	}
+	return rows
 }

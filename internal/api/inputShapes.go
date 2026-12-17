@@ -1,44 +1,35 @@
 package api
 
+// Input is the setup the engine starts from: the API's init response
+// (for now read from a file with --in).
 type Input struct {
-	Name          string              `json:"name"`
-	Seed          int64               `json:"seed"`
-	MaxFrames     int64               `json:"max_frames"`
-	Topics        []InputTopic        `json:"topics"`
-	Nodes         []InputNode         `json:"nodes"`
-	Agents        []InputAgent        `json:"agents"`
-	Relationships []InputRelationship `json:"relationships"`
+	Name           string          `json:"name"`
+	Seed           int64           `json:"seed"`
+	MaxFrames      uint            `json:"max_frames"`
+	Opinions       []InputOpinion  `json:"opinions"`
+	OpinionStates  []OpinionState  `json:"opinion_states"` // each agent's starting value and confidence per opinion
+	Locations      []InputLocation `json:"locations"`
+	LocationStates []LocationState `json:"location_states"` // each agent's starting location
+	Agents         []InputAgent    `json:"agents"`
+	Relations      []RelationState `json:"relation_states"`
 }
 
-type InputTopic struct {
-	Key   string `json:"key"`
-	Label string `json:"label"`
-}
-
-type InputNode struct {
-	NodeID    int64   `json:"node_id"`
-	Name      string  `json:"name"`
-	Type      string  `json:"type"`
-	Connected []int64 `json:"connected"`
-}
-
-type InputAgent struct {
-	AgentID        int64                   `json:"agent_id"`
-	Name           string                  `json:"name"`
-	StartNode      int64                   `json:"start_node"`
-	Willingness    float64                 `json:"willingness"`
-	Susceptibility float64                 `json:"susceptibility"`
-	Opinions       map[string]InputOpinion `json:"opinions"`
-}
-
+// InputOpinion is one topic agents hold opinions on.
 type InputOpinion struct {
-	Value      float64 `json:"value"`
-	Confidence float64 `json:"confidence"`
+	ID    uint   `json:"id"`
+	Topic string `json:"topic"`
 }
 
-type InputRelationship struct {
-	ObserverID  int64   `json:"observer"`
-	ObserveeID  int64   `json:"observee"`
-	Familiarity float64 `json:"familiarity"`
-	Judgement   float64 `json:"judgement"`
+// InputLocation is a place agents move between. Links are location ids.
+type InputLocation struct {
+	ID    uint   `json:"id"`
+	Links []uint `json:"links"`
+}
+
+// InputAgent is one individual.
+type InputAgent struct {
+	ID             uint    `json:"id"`
+	Name           string  `json:"name"`
+	Susceptibility float64 `json:"susceptibility"`
+	Willingness    float64 `json:"willingness"`
 }

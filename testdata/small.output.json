@@ -1,46 +1,164 @@
 {
-    "seed": 424242,
-    "status": "completed",
-    "latest_frame": 3,
-    "latest_interaction": 0,
-    "error": null,
-    "frames": [
+    "location_states": [
         {
-            "frame": 1,
             "agent_id": 0,
-            "node": 0,
-            "interaction_id": null
+            "location_id": 0,
+            "frame": 1
         },
         {
-            "frame": 1,
             "agent_id": 1,
-            "node": 1,
-            "interaction_id": null
+            "location_id": 1,
+            "frame": 1
         },
         {
-            "frame": 2,
             "agent_id": 0,
-            "node": 0,
-            "interaction_id": null
+            "location_id": 0,
+            "frame": 2
         },
         {
-            "frame": 2,
             "agent_id": 1,
-            "node": 1,
-            "interaction_id": null
+            "location_id": 1,
+            "frame": 2
         },
         {
-            "frame": 3,
             "agent_id": 0,
-            "node": 2,
-            "interaction_id": null
+            "location_id": 2,
+            "frame": 3
         },
         {
-            "frame": 3,
             "agent_id": 1,
-            "node": 2,
-            "interaction_id": null
+            "location_id": 2,
+            "frame": 3
         }
     ],
-    "interactions": []
+    "opinion_states": [
+        {
+            "agent_id": 0,
+            "opinion_id": 1,
+            "value": 0.5,
+            "confidence": 0.9,
+            "frame": 1
+        },
+        {
+            "agent_id": 0,
+            "opinion_id": 2,
+            "value": -0.2,
+            "confidence": 0.4,
+            "frame": 1
+        },
+        {
+            "agent_id": 1,
+            "opinion_id": 1,
+            "value": -0.3,
+            "confidence": 0.6,
+            "frame": 1
+        },
+        {
+            "agent_id": 1,
+            "opinion_id": 2,
+            "value": 0.4,
+            "confidence": 0.5,
+            "frame": 1
+        },
+        {
+            "agent_id": 0,
+            "opinion_id": 1,
+            "value": 0.5,
+            "confidence": 0.9,
+            "frame": 2
+        },
+        {
+            "agent_id": 0,
+            "opinion_id": 2,
+            "value": -0.2,
+            "confidence": 0.4,
+            "frame": 2
+        },
+        {
+            "agent_id": 1,
+            "opinion_id": 1,
+            "value": -0.3,
+            "confidence": 0.6,
+            "frame": 2
+        },
+        {
+            "agent_id": 1,
+            "opinion_id": 2,
+            "value": 0.4,
+            "confidence": 0.5,
+            "frame": 2
+        },
+        {
+            "agent_id": 0,
+            "opinion_id": 1,
+            "value": 0.5,
+            "confidence": 0.9,
+            "frame": 3
+        },
+        {
+            "agent_id": 0,
+            "opinion_id": 2,
+            "value": -0.2,
+            "confidence": 0.4,
+            "frame": 3
+        },
+        {
+            "agent_id": 1,
+            "opinion_id": 1,
+            "value": -0.3,
+            "confidence": 0.6,
+            "frame": 3
+        },
+        {
+            "agent_id": 1,
+            "opinion_id": 2,
+            "value": 0.4,
+            "confidence": 0.5,
+            "frame": 3
+        }
+    ],
+    "relation_states": [
+        {
+            "observer": 0,
+            "observee": 1,
+            "frame": 1,
+            "familiarity": 0.3,
+            "judgement": 0.1
+        },
+        {
+            "observer": 1,
+            "observee": 0,
+            "frame": 1,
+            "familiarity": 0,
+            "judgement": 0
+        },
+        {
+            "observer": 0,
+            "observee": 1,
+            "frame": 2,
+            "familiarity": 0.3,
+            "judgement": 0.1
+        },
+        {
+            "observer": 1,
+            "observee": 0,
+            "frame": 2,
+            "familiarity": 0,
+            "judgement": 0
+        },
+        {
+            "observer": 0,
+            "observee": 1,
+            "frame": 3,
+            "familiarity": 0.3,
+            "judgement": 0.1
+        },
+        {
+            "observer": 1,
+            "observee": 0,
+            "frame": 3,
+            "familiarity": 0,
+            "judgement": 0
+        }
+    ]
 }

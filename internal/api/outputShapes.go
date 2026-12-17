@@ -2,40 +2,29 @@ package api
 
 // Output is the whole file.
 type Output struct {
-	Seed               int64            `json:"seed"`
-	Status             string           `json:"status"`
-	Latest_frame       int64            `json:"latest_frame"`
-	Latest_interaction int64            `json:"latest_interaction"`
-	Error              *string          `json:"error"`
-	Frames             []FrameRow       `json:"frames"`
-	Interactions       []InteractionRow `json:"interactions"`
+	LocationStates []LocationState `json:"location_states"`
+	OpinionStates  []OpinionState  `json:"opinion_states"`
+	RelationStates []RelationState `json:"relation_states"`
 }
 
-type FrameRow struct {
-	Frame          int64  `json:"frame"`
-	Agent_id       int64  `json:"agent_id"`
-	Node           int64  `json:"node"`
-	Interaction_id *int64 `json:"interaction_id"`
+type LocationState struct {
+	AgentID    uint `json:"agent_id"`
+	LocationID uint `json:"location_id"`
+	Frame      int  `json:"frame"`
 }
 
-type InteractionRow struct {
-	Interaction_id int64                    `json:"interaction_id"`
-	Frame          int64                    `json:"frame"`
-	Agent_1        int64                    `json:"agent_1"`
-	Agent_2        int64                    `json:"agent_2"`
-	Topics         []string                 `json:"topics"`
-	A1_sees_A2     OutputView               `json:"a1_sees_a2"`
-	A2_sees_A1     OutputView               `json:"a2_sees_a1"`
-	A1_opinions    map[string]OutputOpinion `json:"a1_opinions"`
-	A2_opinions    map[string]OutputOpinion `json:"a2_opinions"`
-}
-
-type OutputView struct {
-	Familiarity float64 `json:"familiarity"`
-	Judgement   float64 `json:"judgement"`
-}
-
-type OutputOpinion struct {
+type OpinionState struct {
+	AgentID    uint    `json:"agent_id"`
+	OpinionID  uint    `json:"opinion_id"`
 	Value      float64 `json:"value"`
 	Confidence float64 `json:"confidence"`
+	Frame      int     `json:"frame"`
+}
+
+type RelationState struct {
+	Observer    uint    `json:"observer"`
+	Observee    uint    `json:"observee"`
+	Frame       int     `json:"frame"`
+	Familiarity float64 `json:"familiarity"`
+	Judgement   float64 `json:"judgement"`
 }

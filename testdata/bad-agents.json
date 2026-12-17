@@ -2,16 +2,27 @@
   "name": "bad-agents",
   "seed": 1,
   "max_frames": 3,
-  "topics": [
-    {"key": "economy", "label": "Economy"},
-    {"key": "climate", "label": "Climate"}
+  "opinions": [
+    {"id": 1, "topic": "Economy"},
+    {"id": 2, "topic": "Climate"}
   ],
-  "nodes": [
-    {"node_id": 0, "name": "Home A", "type": "home", "connected": []}
+  "opinion_states": [
+    {"agent_id": 0, "opinion_id": 1, "value": 0.5, "confidence": 0.9},
+    {"agent_id": 0, "opinion_id": 2, "value": -0.2, "confidence": 0.4},
+    {"agent_id": 1, "opinion_id": 1, "value": 2, "confidence": 0.5},
+    {"agent_id": 1, "opinion_id": 3, "value": 0.1, "confidence": 0.1}
+  ],
+  "locations": [
+    {"id": 0, "links": []}
+  ],
+  "location_states": [
+    {"agent_id": 0, "location_id": 0},
+    {"agent_id": 1, "location_id": 5}
   ],
   "agents": [
-    {"agent_id": 0, "name": "Ana", "start_node": 0, "willingness": 0.7, "susceptibility": 0.2, "opinions": {"economy": {"value": 0.5, "confidence": 0.9}, "climate": {"value": -0.2, "confidence": 0.4}}},
-    {"agent_id": 0, "name": "", "start_node": 5, "willingness": 1.5, "susceptibility": -0.1, "opinions": {"economy": {"value": 2, "confidence": 0.5}, "sports": {"value": 0.1, "confidence": 0.1}}}
+    {"id": 0, "name": "Ana", "susceptibility": 0.2, "willingness": 0.7},
+    {"id": 1, "name": "", "susceptibility": -0.1, "willingness": 1.5},
+    {"id": 1, "name": "Copy", "susceptibility": 0.5, "willingness": 0.5}
   ],
-  "relationships": []
+  "relation_states": []
 }

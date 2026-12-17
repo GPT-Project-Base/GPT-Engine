@@ -11,22 +11,28 @@ type World struct {
 	Name      string
 	Seed      int64
 	MaxFrames int
-	Opinions  []string     // the topic of each opinion (input keys), in the input's order
+	Opinions  []Opinion    // all the topics that agents can hold an opinion for
 	Locations []Location   // sorted by ID
 	Agents    []Agent      // sorted by ID
 	Relations [][]Relation // Relations[a][b] is how agent a sees agent b
 }
 
+type Opinion struct {
+	ID    uint
+	Topic string
+}
+
 // Location is a place agents can be at.
 type Location struct {
-	ID    int64 // node_id from the input (renamed in step 12)
+	ID    uint  // node_id from the input (renamed in step 12)
 	Links []int // positions in World.Locations
 }
 
 // Agent is one member of the population.
 type Agent struct {
-	ID             int64 // agent_id from the input
-	Location       int   // current position in World.Locations
+	ID             uint // agent_id from the input
+	Name           string
+	Location       int // current position in World.Locations
 	Willingness    float64
 	Susceptibility float64
 	Opinions       []OpinionState // one per topic, same order as World.Opinions
@@ -46,110 +52,103 @@ type Relation struct {
 
 // BuildWorld turns a validated Input into the starting World.
 func BuildWorld(in *api.Input) *World {
+	opinions, opinionIndex := buildOpinions(in)
 	locations, locationIndex := buildLocations(in)
-	agents, agentIndex := buildAgents(in, locationIndex)
+	agents, agentIndex := buildAgents(in, locationIndex, opinionIndex)
 	relations := buildRelations(in, agentIndex)
 
 	return &World{
 		Name:      in.Name,
 		Seed:      in.Seed,
 		MaxFrames: int(in.MaxFrames),
-		Opinions:  buildOpinions(in),
+		Opinions:  opinions,
 		Locations: locations,
 		Agents:    agents,
 		Relations: relations,
 	}
 }
 
-// buildOpinions returns each opinion's topic key in the input's order.
-func buildOpinions(in *api.Input) []string {
-	var opinions []string
-	for _, topic := range in.Topics {
-		opinions = append(opinions, topic.Key)
+// buildOpinions returns the opinions in the input's order, and a map from
+// opinion id to position in that slice.
+func buildOpinions(in *api.Input) ([]Opinion, map[uint]int) {
+	var opinions []Opinion
+	opinionIndex := map[uint]int{}
+	for i, op := range in.Opinions {
+		opinions = append(opinions, Opinion{ID: op.ID, Topic: op.Topic})
+		opinionIndex[op.ID] = i
 	}
-	return opinions
+	return opinions, opinionIndex
 }
 
-// buildLocations returns the locations sorted by id, and a map from node_id to
-// position in that slice.
-func buildLocations(in *api.Input) ([]Location, map[int64]int) {
-	sorted := slices.Clone(in.Nodes)
-	slices.SortFunc(sorted, func(a, b api.InputNode) int {
-		return cmp.Compare(a.NodeID, b.NodeID)
+// buildLocations returns the locations sorted by id, and a map from location
+// id to position in that slice.
+func buildLocations(in *api.Input) ([]Location, map[uint]int) {
+	sorted := slices.Clone(in.Locations)
+	slices.SortFunc(sorted, func(a, b api.InputLocation) int {
+		return cmp.Compare(a.ID, b.ID)
 	})
 
-	// Convert IDs to simplier position
-	locationsMap := map[int64]int{}
-	for i, node := range sorted {
-		locationsMap[node.NodeID] = i
+	locationIndex := map[uint]int{}
+	for i, loc := range sorted {
+		locationIndex[loc.ID] = i
 	}
 
-	// Make locations array matching the map
 	var locations []Location
-	for _, sNode := range sorted {
+	for _, loc := range sorted {
 		var links []int
-		for _, n := range sNode.Connected {
-			links = append(links, locationsMap[n])
+		for _, id := range loc.Links {
+			links = append(links, locationIndex[id])
 		}
-		locations = append(locations, Location{
-			ID:    sNode.NodeID,
-			Links: links,
-		})
+		locations = append(locations, Location{ID: loc.ID, Links: links})
 	}
-
-	return locations, locationsMap
+	return locations, locationIndex
 }
 
-// buildAgents returns the agents sorted by id, and a map from agent_id to
-// position in that slice.
-func buildAgents(in *api.Input, locationIndex map[int64]int) ([]Agent, map[int64]int) {
+// buildAgents returns the agents sorted by id, and a map from agent id to
+// position in that slice. Starting locations come from location_states, and
+// starting opinions from opinion_states, in the order of World.Opinions.
+func buildAgents(in *api.Input, locationIndex, opinionIndex map[uint]int) ([]Agent, map[uint]int) {
 	sorted := slices.Clone(in.Agents)
 	slices.SortFunc(sorted, func(a, b api.InputAgent) int {
-		return cmp.Compare(a.AgentID, b.AgentID)
+		return cmp.Compare(a.ID, b.ID)
 	})
 
-	// Convert IDs to positions
-	agentsMap := map[int64]int{}
-	for i, agent := range sorted {
-		agentsMap[agent.AgentID] = i
-	}
-
+	agentIndex := map[uint]int{}
 	var agents []Agent
-	for _, sAgent := range sorted {
-		var agentOpinions []OpinionState
-		// Order of opinions preserved in the order of the opinions from input
-		for _, t := range in.Topics {
-			agentOpinions = append(agentOpinions, OpinionState{
-				Value:      sAgent.Opinions[t.Key].Value,
-				Confidence: sAgent.Opinions[t.Key].Confidence,
-			})
-		}
+	for i, a := range sorted {
+		agentIndex[a.ID] = i
 		agents = append(agents, Agent{
-			ID:             sAgent.AgentID,
-			Location:       locationIndex[sAgent.StartNode],
-			Willingness:    sAgent.Willingness,
-			Susceptibility: sAgent.Susceptibility,
-			Opinions:       agentOpinions,
+			ID:             a.ID,
+			Name:           a.Name,
+			Willingness:    a.Willingness,
+			Susceptibility: a.Susceptibility,
+			Opinions:       make([]OpinionState, len(in.Opinions)),
 		})
 	}
-	return agents, agentsMap
+
+	for _, s := range in.LocationStates {
+		agents[agentIndex[s.AgentID]].Location = locationIndex[s.LocationID]
+	}
+	for _, s := range in.OpinionStates {
+		agents[agentIndex[s.AgentID]].Opinions[opinionIndex[s.OpinionID]] = OpinionState{
+			Value:      s.Value,
+			Confidence: s.Confidence,
+		}
+	}
+	return agents, agentIndex
 }
 
-// buildRelations returns an n x n grid of relations. Pairs that aren't listed in the
-// input are strangers: familiarity 0, judgement 0.
-func buildRelations(in *api.Input, agentIndex map[int64]int) [][]Relation {
-	// Grid of how everyone sees each other
+// buildRelations returns an n x n grid of relations. Pairs that aren't listed
+// in the input are strangers: familiarity 0, judgement 0.
+func buildRelations(in *api.Input, agentIndex map[uint]int) [][]Relation {
 	n := len(agentIndex)
 	relations := make([][]Relation, n)
 	for i := range relations {
 		relations[i] = make([]Relation, n)
 	}
 
-	// Add values
-	for _, r := range in.Relationships {
-		verPos := agentIndex[r.ObserverID]
-		veePos := agentIndex[r.ObserveeID]
-		relations[verPos][veePos] = Relation{
+	for _, r := range in.Relations {
+		relations[agentIndex[r.Observer]][agentIndex[r.Observee]] = Relation{
 			Familiarity: r.Familiarity,
 			Judgement:   r.Judgement,
 		}

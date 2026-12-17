@@ -1,0 +1,29 @@
+{
+  "name": "bad-relations",
+  "seed": 1,
+  "max_frames": 3,
+  "opinions": [
+    {"id": 1, "topic": "Economy"}
+  ],
+  "opinion_states": [
+    {"agent_id": 0, "opinion_id": 1, "value": 0.5, "confidence": 0.9},
+    {"agent_id": 1, "opinion_id": 1, "value": -0.3, "confidence": 0.6}
+  ],
+  "locations": [
+    {"id": 0, "links": []}
+  ],
+  "location_states": [
+    {"agent_id": 0, "location_id": 0},
+    {"agent_id": 0, "location_id": 0}
+  ],
+  "agents": [
+    {"id": 0, "name": "Ana", "susceptibility": 0.2, "willingness": 0.7},
+    {"id": 1, "name": "Ben", "susceptibility": 0.0, "willingness": 0.5}
+  ],
+  "relation_states": [
+    {"observer": 0, "observee": 9, "familiarity": 0.3, "judgement": 0.1},
+    {"observer": 0, "observee": 0, "familiarity": 0.3, "judgement": 0.1},
+    {"observer": 0, "observee": 1, "familiarity": 1.5, "judgement": 0.1},
+    {"observer": 0, "observee": 1, "familiarity": 0.3, "judgement": 0.1}
+  ]
+}
