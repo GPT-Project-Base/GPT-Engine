@@ -1,0 +1,396 @@
+{
+  "name": "baseline-10-api",
+  "seed": 20261128,
+  "max_frames": 40,
+  "opinions": [
+    {
+      "opinion_id": 1,
+      "topic": "Economy"
+    },
+    {
+      "opinion_id": 2,
+      "topic": "Climate"
+    },
+    {
+      "opinion_id": 3,
+      "topic": "Housing"
+    }
+  ],
+  "opinion_states": [
+    {
+      "agent_id": 101,
+      "opinion_id": 1,
+      "value": 0.6,
+      "confidence": 0.8
+    },
+    {
+      "agent_id": 101,
+      "opinion_id": 2,
+      "value": -0.4,
+      "confidence": 0.5
+    },
+    {
+      "agent_id": 101,
+      "opinion_id": 3,
+      "value": 0.1,
+      "confidence": 0.3
+    },
+    {
+      "agent_id": 102,
+      "opinion_id": 1,
+      "value": -0.7,
+      "confidence": 0.9
+    },
+    {
+      "agent_id": 102,
+      "opinion_id": 2,
+      "value": 0.8,
+      "confidence": 0.9
+    },
+    {
+      "agent_id": 102,
+      "opinion_id": 3,
+      "value": -0.2,
+      "confidence": 0.6
+    },
+    {
+      "agent_id": 104,
+      "opinion_id": 1,
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    {
+      "agent_id": 104,
+      "opinion_id": 2,
+      "value": 0.2,
+      "confidence": 0.2
+    },
+    {
+      "agent_id": 104,
+      "opinion_id": 3,
+      "value": 0.5,
+      "confidence": 0.4
+    },
+    {
+      "agent_id": 107,
+      "opinion_id": 1,
+      "value": 0.9,
+      "confidence": 0.7
+    },
+    {
+      "agent_id": 107,
+      "opinion_id": 2,
+      "value": -0.9,
+      "confidence": 0.8
+    },
+    {
+      "agent_id": 107,
+      "opinion_id": 3,
+      "value": 0.7,
+      "confidence": 0.5
+    },
+    {
+      "agent_id": 108,
+      "opinion_id": 1,
+      "value": -0.2,
+      "confidence": 0.4
+    },
+    {
+      "agent_id": 108,
+      "opinion_id": 2,
+      "value": 0.5,
+      "confidence": 0.6
+    },
+    {
+      "agent_id": 108,
+      "opinion_id": 3,
+      "value": -0.8,
+      "confidence": 0.7
+    },
+    {
+      "agent_id": 111,
+      "opinion_id": 1,
+      "value": 0.3,
+      "confidence": 0.6
+    },
+    {
+      "agent_id": 111,
+      "opinion_id": 2,
+      "value": 0.1,
+      "confidence": 0.3
+    },
+    {
+      "agent_id": 111,
+      "opinion_id": 3,
+      "value": 0.0,
+      "confidence": 0.0
+    },
+    {
+      "agent_id": 115,
+      "opinion_id": 1,
+      "value": -1.0,
+      "confidence": 1.0
+    },
+    {
+      "agent_id": 115,
+      "opinion_id": 2,
+      "value": 1.0,
+      "confidence": 0.5
+    },
+    {
+      "agent_id": 115,
+      "opinion_id": 3,
+      "value": 0.4,
+      "confidence": 0.2
+    },
+    {
+      "agent_id": 116,
+      "opinion_id": 1,
+      "value": 0.5,
+      "confidence": 0.5
+    },
+    {
+      "agent_id": 116,
+      "opinion_id": 2,
+      "value": -0.3,
+      "confidence": 0.4
+    },
+    {
+      "agent_id": 116,
+      "opinion_id": 3,
+      "value": -0.5,
+      "confidence": 0.9
+    },
+    {
+      "agent_id": 120,
+      "opinion_id": 1,
+      "value": 0.1,
+      "confidence": 0.2
+    },
+    {
+      "agent_id": 120,
+      "opinion_id": 2,
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    {
+      "agent_id": 120,
+      "opinion_id": 3,
+      "value": 1.0,
+      "confidence": 0.8
+    },
+    {
+      "agent_id": 123,
+      "opinion_id": 1,
+      "value": -0.5,
+      "confidence": 0.3
+    },
+    {
+      "agent_id": 123,
+      "opinion_id": 2,
+      "value": -0.6,
+      "confidence": 0.7
+    },
+    {
+      "agent_id": 123,
+      "opinion_id": 3,
+      "value": -1.0,
+      "confidence": 0.6
+    }
+  ],
+  "locations": [
+    {
+      "location_id": 50,
+      "links": [
+        10,
+        20,
+        30,
+        40
+      ]
+    },
+    {
+      "location_id": 10,
+      "links": [
+        30,
+        50
+      ]
+    },
+    {
+      "location_id": 20,
+      "links": [
+        40,
+        50
+      ]
+    },
+    {
+      "location_id": 30,
+      "links": [
+        10,
+        40,
+        50
+      ]
+    },
+    {
+      "location_id": 40,
+      "links": [
+        20,
+        30,
+        50
+      ]
+    }
+  ],
+  "location_states": [
+    {
+      "agent_id": 101,
+      "location_id": 10
+    },
+    {
+      "agent_id": 102,
+      "location_id": 10
+    },
+    {
+      "agent_id": 104,
+      "location_id": 20
+    },
+    {
+      "agent_id": 107,
+      "location_id": 20
+    },
+    {
+      "agent_id": 108,
+      "location_id": 30
+    },
+    {
+      "agent_id": 111,
+      "location_id": 30
+    },
+    {
+      "agent_id": 115,
+      "location_id": 40
+    },
+    {
+      "agent_id": 116,
+      "location_id": 40
+    },
+    {
+      "agent_id": 120,
+      "location_id": 50
+    },
+    {
+      "agent_id": 123,
+      "location_id": 50
+    }
+  ],
+  "agents": [
+    {
+      "agent_id": 101,
+      "name": "Ana",
+      "susceptibility": 0.3,
+      "willingness": 0.9
+    },
+    {
+      "agent_id": 102,
+      "name": "Ben",
+      "susceptibility": 0.0,
+      "willingness": 0.5
+    },
+    {
+      "agent_id": 104,
+      "name": "Chloé",
+      "susceptibility": 0.9,
+      "willingness": 1.0
+    },
+    {
+      "agent_id": 107,
+      "name": "Dmitri",
+      "susceptibility": 0.6,
+      "willingness": 0.3
+    },
+    {
+      "agent_id": 108,
+      "name": "Eun-ji",
+      "susceptibility": 0.5,
+      "willingness": 0.7
+    },
+    {
+      "agent_id": 111,
+      "name": "Farid",
+      "susceptibility": 0.2,
+      "willingness": 0.6
+    },
+    {
+      "agent_id": 115,
+      "name": "Grace",
+      "susceptibility": 0.7,
+      "willingness": 0.8
+    },
+    {
+      "agent_id": 116,
+      "name": "Hiro",
+      "susceptibility": 0.4,
+      "willingness": 0.4
+    },
+    {
+      "agent_id": 120,
+      "name": "Ines",
+      "susceptibility": 0.8,
+      "willingness": 0.95
+    },
+    {
+      "agent_id": 123,
+      "name": "Jonas",
+      "susceptibility": 1.0,
+      "willingness": 0.2
+    }
+  ],
+  "relation_states": [
+    {
+      "observer_id": 101,
+      "observee_id": 102,
+      "familiarity": 0.9,
+      "judgement": 0.6
+    },
+    {
+      "observer_id": 102,
+      "observee_id": 101,
+      "familiarity": 0.9,
+      "judgement": 0.4
+    },
+    {
+      "observer_id": 104,
+      "observee_id": 107,
+      "familiarity": 0.7,
+      "judgement": -0.5
+    },
+    {
+      "observer_id": 107,
+      "observee_id": 104,
+      "familiarity": 0.7,
+      "judgement": -0.7
+    },
+    {
+      "observer_id": 108,
+      "observee_id": 111,
+      "familiarity": 0.5,
+      "judgement": 0.2
+    },
+    {
+      "observer_id": 115,
+      "observee_id": 116,
+      "familiarity": 0.4,
+      "judgement": 0.0
+    },
+    {
+      "observer_id": 120,
+      "observee_id": 123,
+      "familiarity": 0.2,
+      "judgement": -1.0
+    },
+    {
+      "observer_id": 123,
+      "observee_id": 101,
+      "familiarity": 0.1,
+      "judgement": 0.8
+    }
+  ]
+}

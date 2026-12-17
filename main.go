@@ -7,6 +7,7 @@
 
 // For testing against criteria
 // go test ./internal/model -run Criterion -v
+// go run . --in testdata/baseline.json --api http://localhost:8080 --out out/api/output.json --metrics out/metrics.csv
 
 package main
 
@@ -18,6 +19,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"strings"
 )
 
 func main() {
@@ -31,24 +33,35 @@ func run(args []string, stderr io.Writer) error {
 	fs := flag.NewFlagSet("engine", flag.ContinueOnError)
 	fs.SetOutput(stderr)
 	fs.Usage = func() {
-		fmt.Fprintln(fs.Output(), "usage: engine --in <input.json> --out <output.json> [--metrics <metrics.csv>]")
+		fmt.Fprintln(fs.Output(), "usage: engine (--in <input.json> | --api <url>) --out <output.json> [--metrics <metrics.csv>]")
 		fs.PrintDefaults()
 	}
-	in := fs.String("in", "", "input JSON file")
+	in := fs.String("in", "", "input JSON file (default with --api: the setup from GET /project)")
 	out := fs.String("out", "", "output JSON file")
 	metrics := fs.String("metrics", "", "metrics CSV file (default: metrics.csv next to --out)")
+	apiURL := fs.String("api", "", "API base URL, e.g. http://localhost:8080: the setup comes from it (unless --in is given) and the results go to it")
 
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
-	if *in == "" || *out == "" {
-		return fmt.Errorf("--in and --out are required")
+	if *out == "" {
+		return fmt.Errorf("--out is required")
 	}
+	if *in == "" && *apiURL == "" {
+		return fmt.Errorf("give --in or --api (or both)")
+	}
+	base := strings.TrimSuffix(*apiURL, "/")
 	if *metrics == "" {
 		*metrics = filepath.Join(filepath.Dir(*out), "metrics.csv")
 	}
 
-	input, err := api.ReadInputFile(*in)
+	var input *api.Input
+	var err error
+	if *in != "" {
+		input, err = api.ReadInputFile(*in)
+	} else {
+		input, err = api.FetchInput(base)
+	}
 	if err != nil {
 		return err
 	}
@@ -94,6 +107,14 @@ func run(args []string, stderr io.Writer) error {
 	}
 	if err := api.WriteMetricsFile(*metrics, topics, metricsRows); err != nil {
 		return fmt.Errorf("failed to write metrics: %s", err)
+	}
+
+	if *apiURL != "" {
+		if err := api.PostOutput(base, &output); err != nil {
+			return fmt.Errorf("failed to send to the API: %s", err)
+		}
+		fmt.Fprintf(stderr, "sent %d location, %d opinion and %d relation states to %s\n",
+			len(output.LocationStates), len(output.OpinionStates), len(output.RelationStates), *apiURL)
 	}
 
 	return nil

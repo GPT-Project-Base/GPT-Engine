@@ -1,7 +1,7 @@
 {
   "name": "baseline-10",
   "seed": 20261128,
-  "max_frames": 200,
+  "max_frames": 20,
   "opinions": [
     {"id": 1, "topic": "Economy"},
     {"id": 2, "topic": "Climate"},
