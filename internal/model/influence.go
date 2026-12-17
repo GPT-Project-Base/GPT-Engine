@@ -2,11 +2,11 @@ package model
 
 import "math"
 
-// Opinons in.Topic move toward each other, and their views of each other drift.
+// Opinons in.Opinion move toward each other, and their relations of each other drift.
 // Every formula uses the values from BEFORE the interaction, for both agents.
 func applyInteraction(w *World, in Interaction) {
-	oldO1 := w.Agents[in.A].Opinions[in.Topic]
-	oldO2 := w.Agents[in.B].Opinions[in.Topic]
+	oldO1 := w.Agents[in.A].Opinions[in.Opinion]
+	oldO2 := w.Agents[in.B].Opinions[in.Opinion]
 	s1 := w.Agents[in.A].Susceptibility
 	s2 := w.Agents[in.B].Susceptibility
 
@@ -15,21 +15,21 @@ func applyInteraction(w *World, in Interaction) {
 
 	similarity := 1 - math.Abs(oldO1.Value-oldO2.Value)
 
-	w.Agents[in.A].Opinions[in.Topic].Value = newO1Value
-	w.Agents[in.B].Opinions[in.Topic].Value = newO2Value
+	w.Agents[in.A].Opinions[in.Opinion].Value = newO1Value
+	w.Agents[in.B].Opinions[in.Opinion].Value = newO2Value
 
-	w.Views[in.A][in.B] = updateView(w.Views[in.A][in.B], similarity)
-	w.Views[in.B][in.A] = updateView(w.Views[in.B][in.A], similarity)
+	w.Relations[in.A][in.B] = updateRelation(w.Relations[in.A][in.B], similarity)
+	w.Relations[in.B][in.A] = updateRelation(w.Relations[in.B][in.A], similarity)
 }
 
-func newOpinion(own Opinion, other, susceptibility float64) float64 {
+func newOpinion(own OpinionState, other, susceptibility float64) float64 {
 	newValue := own.Value + susceptibility*(1-own.Confidence)*(other-own.Value)
 	return clamp(newValue, -1, 1)
 }
 
-func updateView(v View, similarity float64) View {
+func updateRelation(v Relation, similarity float64) Relation {
 	// familiarityGain and judgementRate come from step.go
-	v = View{
+	v = Relation{
 		Familiarity: v.Familiarity + familiarityGain*(1-v.Familiarity),
 		Judgement:   v.Judgement + judgementRate*(similarity-v.Judgement),
 	}

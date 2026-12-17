@@ -42,7 +42,7 @@ func moveAgents(w *World, rng *rand.Rand, busy []bool) {
 	// Decide where to move
 	for i := range w.Agents {
 		if busy[i] {
-			movements[i] = w.Agents[i].Node
+			movements[i] = w.Agents[i].Location
 			continue
 		}
 		movements[i] = chooseMove(w, rng, i)
@@ -50,15 +50,15 @@ func moveAgents(w *World, rng *rand.Rand, busy []bool) {
 
 	// Move
 	for i := range w.Agents {
-		w.Agents[i].Node = movements[i]
+		w.Agents[i].Location = movements[i]
 	}
 }
 
 func chooseMove(w *World, rng *rand.Rand, a int) int {
-	here := w.Agents[a].Node
-	neighbours := w.Nodes[here].Neighbours
-	if rng.Float64() < moveChance && len(neighbours) > 0 {
-		return neighbours[rng.IntN(len(neighbours))]
+	here := w.Agents[a].Location
+	links := w.Locations[here].Links
+	if rng.Float64() < moveChance && len(links) > 0 {
+		return links[rng.IntN(len(links))]
 	}
 	return here
 }

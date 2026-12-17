@@ -54,8 +54,8 @@ func run(args []string, stderr io.Writer) error {
 	}
 
 	world := model.BuildWorld(input)
-	fmt.Fprintf(stderr, "loaded %q: %d agents, %d nodes, %d topics, %d frames\n",
-		world.Name, len(world.Agents), len(world.Nodes), len(world.Topics), world.MaxFrames)
+	fmt.Fprintf(stderr, "loaded %q: %d agents, %d locations, %d opinions, %d frames\n",
+		world.Name, len(world.Agents), len(world.Locations), len(world.Opinions), world.MaxFrames)
 
 	frames := []api.FrameRow{}
 	interactions := []api.InteractionRow{}

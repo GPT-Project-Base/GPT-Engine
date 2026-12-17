@@ -17,7 +17,7 @@ func FrameRows(w *World, frame int, interactions []Interaction) []api.FrameRow {
 		rows = append(rows, api.FrameRow{
 			Frame:          int64(frame),
 			Agent_id:       a.ID,
-			Node:           w.Nodes[a.Node].ID,
+			Node:           w.Locations[a.Location].ID,
 			Interaction_id: agentInterIDs[i],
 		})
 	}
@@ -25,7 +25,7 @@ func FrameRows(w *World, frame int, interactions []Interaction) []api.FrameRow {
 }
 
 // InteractionRows returns one row per interaction this frame, with both
-// agents' views of each other and their opinions on every topic as they are now
+// agents' relations to each other and their opinions on every topic as they are now
 func InteractionRows(w *World, frame int, interactions []Interaction) []api.InteractionRow {
 	var apiInteractions []api.InteractionRow
 	for _, inter := range interactions {
@@ -34,9 +34,9 @@ func InteractionRows(w *World, frame int, interactions []Interaction) []api.Inte
 			Frame:          int64(frame),
 			Agent_1:        w.Agents[inter.A].ID,
 			Agent_2:        w.Agents[inter.B].ID,
-			Topics:         []string{w.Topics[inter.Topic]},
-			A1_sees_A2:     viewOut(w.Views[inter.A][inter.B]),
-			A2_sees_A1:     viewOut(w.Views[inter.B][inter.A]),
+			Topics:         []string{w.Opinions[inter.Opinion]},
+			A1_sees_A2:     relationOut(w.Relations[inter.A][inter.B]),
+			A2_sees_A1:     relationOut(w.Relations[inter.B][inter.A]),
 			A1_opinions:    opinionsOut(w, inter.A),
 			A2_opinions:    opinionsOut(w, inter.B),
 		})
@@ -44,7 +44,7 @@ func InteractionRows(w *World, frame int, interactions []Interaction) []api.Inte
 	return apiInteractions
 }
 
-func viewOut(v View) api.OutputView {
+func relationOut(v Relation) api.OutputView {
 	return api.OutputView{
 		Familiarity: v.Familiarity,
 		Judgement:   v.Judgement,
@@ -54,7 +54,7 @@ func viewOut(v View) api.OutputView {
 // opinionsOut returns agent a's opinions on every topic, keyed by topic key.
 func opinionsOut(w *World, a int) map[string]api.OutputOpinion {
 	ops := map[string]api.OutputOpinion{}
-	for i, o := range w.Topics {
+	for i, o := range w.Opinions {
 		ops[o] = api.OutputOpinion{
 			Value:      w.Agents[a].Opinions[i].Value,
 			Confidence: w.Agents[a].Opinions[i].Confidence,

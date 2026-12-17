@@ -6,29 +6,29 @@ import (
 )
 
 type Interaction struct {
-	ID    int64
-	A     int
-	B     int
-	Topic int
+	ID      int64
+	A       int
+	B       int
+	Opinion int
 }
 
-// groupByNode returns, for each node position, the positions of the agents
-// standing there, in position order. Nodes with nobody there get an empty list.
-func groupByNode(w *World) [][]int {
-	agentsInNode := make([][]int, len(w.Nodes))
+// groupByLocation returns, for each location position, the positions of the agents
+// standing there, in position order. Locations with nobody there get an empty list.
+func groupByLocation(w *World) [][]int {
+	agentsAt := make([][]int, len(w.Locations))
 
 	for i, a := range w.Agents {
-		agentsInNode[a.Node] = append(agentsInNode[a.Node], i)
+		agentsAt[a.Location] = append(agentsAt[a.Location], i)
 	}
 
-	return agentsInNode
+	return agentsAt
 }
 
-// pairAgents pairs up agents who share a node. Each pair is {chooser, partner}.
-// With an odd number at a node, one agent is left out.
+// pairAgents pairs up agents who share a location. Each pair is {chooser, partner}.
+// With an odd number at a location, one agent is left out.
 func pairAgents(w *World, rng *rand.Rand) [][2]int {
 	var pairs [][2]int
-	groups := groupByNode(w)
+	groups := groupByLocation(w)
 	for _, group := range groups {
 		if len(group) < 2 {
 			continue
@@ -58,7 +58,7 @@ func pickPartner(w *World, rng *rand.Rand, a int, candidates []int) int {
 	total := 0.0
 	for i, c := range candidates {
 		weights[i] = basePairWeight +
-			(w.Views[a][c].Familiarity+w.Views[c][a].Familiarity)/2
+			(w.Relations[a][c].Familiarity+w.Relations[c][a].Familiarity)/2
 		total += weights[i]
 	}
 
@@ -83,10 +83,10 @@ func decideInteractions(w *World, rng *rand.Rand, pairs [][2]int, nextID int64) 
 	for _, p := range pairs {
 		if rng.Float64() < w.Agents[p[0]].Willingness*w.Agents[p[1]].Willingness {
 			interactions = append(interactions, Interaction{
-				ID:    nextID,
-				A:     p[0],
-				B:     p[1],
-				Topic: rng.IntN(len(w.Topics)),
+				ID:      nextID,
+				A:       p[0],
+				B:       p[1],
+				Opinion: rng.IntN(len(w.Opinions)),
 			})
 			nextID++
 		}
