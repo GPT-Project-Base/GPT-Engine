@@ -4,8 +4,10 @@ import "math/rand/v2"
 
 // The numbers behind the rules. Changing one changes every result.
 const (
-	moveChance     = 0.5
-	basePairWeight = 0.1 // so strangers can still be picked as partners
+	moveChance      = 0.5
+	basePairWeight  = 0.1 // so strangers can still be picked as partners
+	familiarityGain = 0.1 // step 8: how much closer each interaction brings two agents
+	judgementRate   = 0.2 // step 8: how fast judgement moves toward similarity
 )
 
 // For reproducability for random numbers
@@ -18,6 +20,10 @@ func NewRNG(seed int64) *rand.Rand {
 func Step(w *World, rng *rand.Rand, nextID int64) []Interaction {
 	pairs := pairAgents(w, rng)
 	interactions := decideInteractions(w, rng, pairs, nextID)
+
+	for _, inter := range interactions {
+		applyInteraction(w, inter)
+	}
 
 	// Don't move if in interaction
 	busy := make([]bool, len(w.Agents))
